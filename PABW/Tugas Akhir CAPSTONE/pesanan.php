@@ -1,0 +1,13 @@
+<?php
+require 'config.php';
+$sql = "SELECT b.*, p.name AS package_name FROM bookings b JOIN packages p ON p.id = b.package_id ORDER BY b.created_at DESC";
+$bookings = $pdo->query($sql)->fetchAll();
+?>
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Daftar Pesanan | BaliExplore</title><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body>
+<header class="site-header"><a class="brand" href="index.php"><span class="brand-mark">B</span><span>Bali<span class="brand-light">Explore</span></span></a><button class="nav-toggle" aria-label="Buka navigasi">☰</button><nav class="nav-menu"><a href="index.php">Beranda</a><a href="index.php#paket">Paket Wisata</a><a class="active" href="pesanan.php">Daftar Pesanan</a><a class="nav-cta" href="index.php#paket">Pesan Paket</a></nav></header>
+<main class="form-page wide-page"><div class="section-heading"><div><span class="eyebrow eyebrow-dark">DATA PEMESANAN</span><h1>Daftar <em>Pesanan</em></h1></div><a class="btn btn-primary" href="index.php#paket">+ Buat Pesanan</a></div>
+<?php if (isset($_GET['success'])): ?><div class="alert alert-success">Pemesanan berhasil disimpan.</div><?php endif; ?>
+<div class="table-wrap"><table><thead><tr><th>Nama Pemesan</th><th>Paket Wisata</th><th>Tanggal</th><th>Durasi / Peserta</th><th>Layanan</th><th>Total Tagihan</th><th>Aksi</th></tr></thead><tbody>
+<?php if (!$bookings): ?><tr><td colspan="7" class="empty">Belum ada data pemesanan.</td></tr><?php endif; ?>
+<?php foreach ($bookings as $b): ?><tr><td><strong><?= e($b['customer_name']) ?></strong><small><?= e($b['email']) ?><br><?= e($b['phone']) ?></small></td><td><?= e($b['package_name']) ?></td><td><?= date('d-m-Y', strtotime($b['travel_date'])) ?></td><td><?= (int)$b['duration'] ?> hari<br><?= (int)$b['participants'] ?> orang</td><td><?= e($b['services']) ?></td><td><strong><?= rupiah($b['total_price']) ?></strong></td><td><div class="action-links"><a href="edit.php?id=<?= (int)$b['id'] ?>">Edit</a><a class="delete-link" href="hapus.php?id=<?= (int)$b['id'] ?>">Hapus</a></div></td></tr><?php endforeach; ?>
+</tbody></table></div></main><footer class="footer"><a class="brand brand-footer" href="index.php"><span class="brand-mark">B</span><span>Bali<span class="brand-light">Explore</span></span></a><p>© <?= date('Y') ?> BaliExplore.</p><a href="index.php">Kembali ke Beranda</a></footer><script src="script.js"></script></body></html>
