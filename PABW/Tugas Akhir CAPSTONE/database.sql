@@ -47,7 +47,7 @@ SELECT * FROM (
     UNION ALL
     SELECT 'Sunset Tanah Lot', 'Tabanan, Bali',
       'Saksikan pemandangan pura di tepi laut dan suasana matahari terbenam yang ikonik.',
-      'https://images.unsplash.com/photo-1570789210967-2-c9d9a7f7b8a?auto=format&fit=crop&w=1200&q=85',
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbI7LN6aGkvx763zVPs5wGUmpb8e5Rp4werwJmFhr-9w&s=10',
       'https://www.youtube.com/results?search_query=sunset+Tanah+Lot+Bali'
 ) AS seed
 WHERE NOT EXISTS (SELECT 1 FROM packages LIMIT 1);
