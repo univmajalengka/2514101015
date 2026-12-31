@@ -1,7 +1,7 @@
 # Identitas Pembuat
 
-- **Nama Pembuat:** [Masukkan nama lengkap]
-- **NPM:** [Masukkan NPM]
+- **Nama Pembuat:** Pandu Pangestu Mahran
+- **NPM:** 2514101015
 - **Program Studi:** Informatika
 - **Fakultas:** Teknik
 - **Universitas:** Universitas Majalengka
